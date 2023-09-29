@@ -34,3 +34,9 @@ ld: Assertion failed: (resultIndex < sectData.atoms.size()), function findAtom, 
 collect2: error: ld returned 1 exit status
 make: *** [bin/main] Error 1
 ```
+
+### Platform details
+
+1. OS: macOS Sonoma (`14.0-23A344`) with M1.
+2. GCC version: `GCC 13.2.0`
+3. Fotran version: `GNU Fortran 13.2.0`
