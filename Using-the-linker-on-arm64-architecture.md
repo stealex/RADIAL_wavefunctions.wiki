@@ -64,3 +64,7 @@ Since this project is using a Makefile, the flags can be defined in the `LDFLAGS
 [This commit](https://github.com/stealex/RADIAL_wavefunctions/commit/5bb35805eeb74f0b284b1df2f4bebd96bc460ccd) handles the linking issue.
 
 📌 Keep in mind that if the project is being built on a system with the same arm64 architecture, but older version of Xcode, GCC, or `ld`, then this issue might not occur.
+
+## Other resources
+
+See: https://developer.apple.com/forums/thread/737707
