@@ -50,3 +50,7 @@ will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m a
 LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
 TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.0.12.3)
 ```
+
+## Underlying issue
+
+The new XCode `15.0` release introduced several issues with the linker (see [here](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes#Known-Issues)
