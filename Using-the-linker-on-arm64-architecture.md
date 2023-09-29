@@ -9,7 +9,7 @@ ld -r -arch ${ARCH} $^ -o $@
 
 If the project is built on macOS with ARM architecture (e.g., M1 macs), the following logs are generated:
 ```bash
-make                                                                                                                    ─╯
+make
 mkdir -p build
 gfortran -g -fPIC -fno-automatic -fno-backslash -fno-second-underscore -falign-commons -c src/radial.f -o build/libFortran -Jbuild
 g++-13 -Iinclude -MMD -MP -Wpacked -std=c++11 -Wall -g -c src/config_utility.cc -o build/config_utility_c.o  -L/usr/local/lib -lstdc++ -lm
@@ -42,7 +42,7 @@ make: *** [bin/main] Error 1
 3. FORTRAN version: `GNU Fortran 13.2.0`
 4. Linker details:
 ```bash
-ld -v                                                                                                                   ─╯
+ld -v
 @(#)PROGRAM:ld  PROJECT:dyld-1015.7
 BUILD 18:48:48 Aug 22 2023
 configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
@@ -53,9 +53,10 @@ TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.0.12.3)
 
 ## Underlying issue
 
-The new XCode `15.0` release introduced several issues with the linker (see [here](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes#Linking)). Namely: *Binaries using symbols with a weak definition crash at runtime on iOS 14/macOS 12 or older. This impacts primarily C++ projects due to their extensive use of weak symbols. (114813650) (FB13097713)*
+The new Xcode `15.0` release introduced several issues with the linker (see [here](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes#Linking)). Namely: *Binaries using symbols with a weak definition crash at runtime on iOS 14/macOS 12 or older. This impacts primarily C++ projects due to their extensive use of weak symbols. (114813650) (FB13097713)*
 
 ## Solution
 
-The workaround is to add an extra flag to the `ld` command.
-Since this project is using a Makefile, the flags can be defined in the `LDFLAGS` variable. As such, one can simply set `LDFLAGS :=-L/usr/local/lib -lstdc++ -ld__classic` within the Makefile and everything should be good to go.
+The workaround is to add the `-ld_classic` extra flag to the `ld` command.
+
+Since this project is using a Makefile, the flags can be defined in the `LDFLAGS` variable. As such, one can simply set `LDFLAGS :=-L/usr/local/lib -lstdc++ -ld_classic` within the Makefile and everything should be good to go.
