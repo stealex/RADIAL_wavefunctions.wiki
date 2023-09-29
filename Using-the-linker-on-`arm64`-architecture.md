@@ -1,1 +1,1 @@
-This guide shows how to fix linking issues when building the project on a system with `arm64` architecture. It should work on UNIX-based operating systems such as Linux and macOS.
+This guide shows how to fix the linking issues when building the project on a system with `arm64` architecture. It should work on UNIX-based operating systems such as Linux and macOS.
