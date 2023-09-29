@@ -54,3 +54,8 @@ TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.0.12.3)
 ## Underlying issue
 
 The new XCode `15.0` release introduced several issues with the linker (see [here](https://developer.apple.com/documentation/xcode-release-notes/xcode-15-release-notes#Linking)). Namely: *Binaries using symbols with a weak definition crash at runtime on iOS 14/macOS 12 or older. This impacts primarily C++ projects due to their extensive use of weak symbols. (114813650) (FB13097713)*
+
+## Solution
+
+The workaround is to add an extra flag to the `ld` command.
+Since this project is using a Makefile, the flags can be defined in the `LDFLAGS` variable. As such, one can simply set `LDFLAGS :=-L/usr/local/lib -lstdc++ -ld__classic` within the Makefile and everything should be good to go.
