@@ -39,4 +39,14 @@ make: *** [bin/main] Error 1
 
 1. OS: macOS Sonoma (`14.0-23A344`) with M1.
 2. GCC version: `GCC 13.2.0`
-3. Fotran version: `GNU Fortran 13.2.0`
+3. FORTRAN version: `GNU Fortran 13.2.0`
+4. Linker details:
+```bash
+ld -v                                                                                                                   ─╯
+@(#)PROGRAM:ld  PROJECT:dyld-1015.7
+BUILD 18:48:48 Aug 22 2023
+configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em
+will use ld-classic for: armv6 armv7 armv7s arm64_32 i386 armv6m armv7k armv7m armv7em
+LTO support using: LLVM version 15.0.0 (static support for 29, runtime is 29)
+TAPI support using: Apple TAPI version 15.0.0 (tapi-1500.0.12.3)
+```
